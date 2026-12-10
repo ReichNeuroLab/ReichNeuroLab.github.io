@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications &amp; Posters · Reich Lab</title>
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Publications &amp; Posters</h1>
+        <p>Peer-reviewed papers, preprints, and student posters from Dr. Reich and the lab. Click an entry to open the paper or poster. ★ marks work with Ramapo undergraduate co-authors. Full list on <a href="https://www.researchgate.net/profile/Christian-Reich" target="_blank" rel="noopener" style="color:#f3d9a4">Dr. Reich's ResearchGate ↗</a>.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="pub-toolbar">
+          <div>
+            <span class="seg" role="group" aria-label="Filter by type">
+              <button data-type="all" aria-pressed="true">All</button>
+              <button data-type="article" aria-pressed="false">Papers</button>
+              <button data-type="poster" aria-pressed="false">Posters</button>
+              <button data-type="talk" aria-pressed="false">Talks</button>
+            </span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
+            <span>
+              <label for="sort">Sort by</label>
+              <select id="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="relevance">Most relevant</option>
+              </select>
+            </span>
+            <input id="search" type="search" placeholder="Search title, author, topic…" aria-label="Search publications">
+          </div>
+        </div>
+
+        <div id="pubs" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <!-- Edit entries in js/publications-data.js -->
+  <script src="js/publications-data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      const esc = escapeHTML;
+      const state = { type: "all", sort: "newest", q: "" };
+      const labels = { article: "Paper", preprint: "Preprint", poster: "Poster", talk: "Talk" };
+      const matchesType = p => state.type === "all" || p.type === state.type || (state.type === "article" && p.type === "preprint");
+      const out = document.getElementById("pubs");
+
+      function entry(p) {
+        const thumb = p.image
+          ? `<img class="pub-thumb" src="${esc(p.image)}" alt="Thumbnail of ${esc(labels[p.type] || "item")}">`
+          : `<div class="pub-thumb ${p.type === "poster" ? "poster" : ""}" aria-hidden="true">${labels[p.type] || ""}<br>${p.year}</div>`;
+        const inner = `
+          ${thumb}
+          <div>
+            <span class="pub-type ${esc(p.type)}">${labels[p.type] || esc(p.type)}</span>
+            <h3>${esc(p.title)}</h3>
+            <p class="authors">${esc(p.authors)}</p>
+            <p class="venue">${esc(p.venue)}, ${p.year}</p>
+            ${p.students ? `<div class="students">★ Undergraduate co-authors</div>` : ""}
+            ${p.link ? `<span class="open-link">${p.type === "poster" ? "View poster" : p.type === "talk" ? "View talk" : "Read paper"} →</span>` : ""}
+          </div>`;
+        return p.link
+          ? `<a class="pub" href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<article class="pub">${inner}</article>`;
+      }
+
+      function render() {
+        const q = state.q.trim().toLowerCase();
+        let items = PUBLICATIONS.filter(p =>
+          matchesType(p) &&
+          (!q || [p.title, p.authors, p.venue, (p.tags || []).join(" ")].join(" ").toLowerCase().includes(q))
+        );
+        const date = p => p.year * 12 + (p.month || 0);
+        if (state.sort === "newest") items.sort((a, b) => date(b) - date(a));
+        if (state.sort === "oldest") items.sort((a, b) => date(a) - date(b));
+        if (state.sort === "relevance") items.sort((a, b) => (b.relevance || 0) - (a.relevance || 0) || date(b) - date(a));
+
+        if (!items.length) { out.innerHTML = `<p class="empty">No entries match.</p>`; return; }
+
+        if (state.sort === "relevance") {
+          out.innerHTML = `<div class="pub-list">${items.map(entry).join("")}</div>`;
+          return;
+        }
+        // Group by year for chronological views
+        let html = "", year = null;
+        items.forEach(p => {
+          if (p.year !== year) {
+            if (year !== null) html += `</div>`;
+            year = p.year;
+            html += `<h2 class="pub-year">${year}</h2><div class="pub-list">`;
+          }
+          html += entry(p);
+        });
+        out.innerHTML = html + `</div>`;
+      }
+
+      document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        state.type = b.dataset.type; render();
+      }));
+      document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+      document.getElementById("search").addEventListener("input", e => { state.q = e.target.value; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

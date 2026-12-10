@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People · Reich Lab</title>
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>People</h1>
+        <p>The researchers behind the Reich Lab, and what each of us does.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div id="pi"></div>
+        <div id="groups"></div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="eyebrow">The team</div>
+        <h2>Lab members, past and present</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem">
+          <figure class="figure">
+            <img class="photo team-photo" src="images/team-neuron-2026.jpg" alt="Reich Lab members at the NEURON 2026 conference.">
+            <figcaption>NEURON 2026 conference.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img class="photo team-photo" src="images/team-neuron-2025.jpg" alt="Reich Lab members at the NEURON 2025 conference.">
+            <figcaption>NEURON 2025 conference.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <!-- Edit people in js/people-data.js -->
+  <script src="js/people-data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      const esc = escapeHTML;
+      const avatar = (p, cls = "avatar") => p.photo
+        ? `<img class="${cls}" src="${esc(p.photo)}" alt="Photo of ${esc(p.name)}">`
+        : `<div class="${cls} blank" aria-hidden="true"></div>`;
+
+      // PI
+      const pi = PEOPLE.find(p => p.group === "pi");
+      if (pi) {
+        document.getElementById("pi").innerHTML = `
+          <div class="eyebrow">Principal Investigator</div>
+          <div class="card pi-card">
+            ${avatar(pi)}
+            <div>
+              <h2 style="margin-bottom:.2em">${esc(pi.name)}</h2>
+              <div class="person-role" style="font-size:1rem">${esc(pi.role)}</div>
+              ${pi.education ? `<ul class="edu-list">${pi.education.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+              <p style="margin-top:1rem">${esc(pi.bio)}</p>
+              <div class="contact-line">
+                ${pi.email ? `<a href="mailto:${esc(pi.email)}">✉ ${esc(pi.email)}</a>` : ""}
+                ${pi.office ? `<span style="color:var(--ink-soft)">${esc(pi.office)}</span>` : ""}
+                ${pi.researchgate ? `<a href="${esc(pi.researchgate)}" target="_blank" rel="noopener">ResearchGate ↗</a>` : ""}
+                <a href="publications.html">Publications →</a>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Project titles (any number)
+      const projects = p => p.projects && p.projects.length
+        ? `<div class="projects"><strong>${p.projects.length > 1 ? "Projects" : "Project"}</strong><ul>${p.projects.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`
+        : "";
+
+      // Standard card for current members
+      const card = p => `
+        <article class="card person-card">
+          ${avatar(p)}
+          <h3 style="margin-bottom:.1em">${esc(p.name)}</h3>
+          ${p.role ? `<div class="person-role">${esc(p.role)}</div>` : ""}
+          ${p.meta ? `<div class="person-meta">${esc(p.meta)}</div>` : ""}
+          ${p.honors && p.honors.length ? `<ul class="honors">${p.honors.map(h => `<li>★ ${esc(h)}</li>`).join("")}</ul>` : ""}
+          ${projects(p)}
+          ${p.also ? `<div class="person-also">${esc(p.also)}</div>` : ""}
+        </article>`;
+
+      // Compact card for alumni
+      const alumCard = p => `
+        <article class="alum-card">
+          ${avatar(p, "alum-photo")}
+          <div>
+            <h3>${esc(p.name)}</h3>
+            ${p.meta ? `<div class="person-meta">${esc(p.meta)}</div>` : ""}
+            ${projects(p)}          </div>
+        </article>`;
+
+      const groups = [
+        { key: "staff", title: "Lab Staff & Research Assistants", render: card, cls: "grid grid-3" },
+        { key: "undergrad", title: "Undergraduate Research Assistants", render: card, cls: "grid grid-3" },
+        { key: "alumni", title: "Alumni", render: alumCard, cls: "alum-grid" }
+      ];
+      document.getElementById("groups").innerHTML = groups.map(g => {
+        const members = PEOPLE.filter(p => p.group === g.key);
+        if (!members.length) return "";
+        return `
+          <h2 class="group-title">${g.title}</h2>
+          <div class="${g.cls}" style="margin-top:1.5rem">${members.map(g.render).join("")}</div>`;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

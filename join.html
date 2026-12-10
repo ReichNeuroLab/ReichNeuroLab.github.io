@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the Lab · Reich Lab</title>
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Join the Lab</h1>
+        <p>Research opportunities for Ramapo College undergraduates.</p>
+      </div>
+    </div>
+
+    <!-- STATUS (controlled by acceptingStudents in js/site.js) -->
+    <section style="padding-bottom:1rem">
+      <div class="container">
+        <div id="status" class="status-banner"></div>
+        <p style="color:var(--ink-soft);font-size:.95rem">Research positions in the Reich Lab are for <strong>Ramapo undergraduates</strong>.</p>
+      </div>
+    </section>
+
+    <!-- WHAT WE LOOK FOR -->
+    <section>
+      <div class="container split" style="align-items:start">
+        <div>
+          <div class="eyebrow">Who we're looking for</div>
+          <h2>What we look for in students</h2>
+          <p class="lead">No prior research experience is needed. We train you. What matters most is curiosity, reliability, and a real interest in how the brain works at the level of the synapse.</p>
+          <p>We especially welcome students interested in:</p>
+          <ul class="checklist">
+            <li><strong>Synaptic physiology:</strong> how neurons communicate, and how we measure it electrically.</li>
+            <li><strong>Short- and long-term plasticity:</strong> how synapses strengthen and weaken (paired-pulse facilitation, LTP, LTD).</li>
+            <li><strong>Animal handling:</strong> comfortable and willing to work carefully and humanely with rats.</li>
+            <li><strong>Behavior:</strong> designing, running, and scoring behavioral experiments.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Qualities that help you succeed</h3>
+          <ul class="checklist" style="margin-top:1rem">
+            <li>Dependable and able to commit regular weekly hours</li>
+            <li>Careful, detail-oriented, and good at following protocols</li>
+            <li>Willing to commit to at least two semesters</li>
+            <li>Coursework in psychology, biology, or neuroscience (helpful, not required)</li>
+            <li>Interest in presenting research at Research Day or conferences</li>
+          </ul>        </div>
+      </div>
+    </section>
+
+    <!-- VOLUNTEERS -->
+    <section id="volunteer" style="padding:0 0 2.5rem">
+      <div class="container">
+        <details class="quiet-details">
+          <summary>Already graduated? Volunteering in the lab</summary>
+          <p>If you have finished your degree, already have research experience, and want to keep working with Dr. Reich, you can apply to join the lab as a <strong>research volunteer</strong>. This is a good way to keep building skills and stay involved in ongoing projects before graduate or professional school.</p>
+          <ul class="checklist" style="margin:1rem 0">
+            <li><strong>Unpaid:</strong> volunteer positions do not come with pay or a stipend.</li>
+            <li><strong>Experience expected:</strong> prior lab experience, ideally in synaptic physiology, animal handling, or behavior.</li>
+            <li><strong>Same application:</strong> send the materials below with the subject line "Reich Lab Volunteer – Your Name".</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- WHAT TO SEND -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="eyebrow">How to apply</div>
+        <h2>What to send</h2>
+        <p class="lead">Please email the following as attachments (PDF preferred):</p>
+        <div class="grid grid-2" style="margin-top:1.5rem">
+          <div class="card">
+            <ul class="checklist">
+              <li><strong>Résumé or CV</strong> including relevant coursework, jobs, and any lab or animal experience</li>
+              <li><strong>Unofficial transcript</strong> (a screenshot from your student portal is fine)</li>
+              <li><strong>Short statement of interest</strong> (around one page): why this lab, which of our research areas interest you, and your goals after Ramapo</li>
+            </ul>
+          </div>
+          <div class="card">
+            <ul class="checklist">
+              <li><strong>Your availability</strong>: weekly hours you can commit and your expected graduation semester</li>
+              <li><strong>Major / minor and class year</strong></li>
+              <li><strong>Optional:</strong> name of a faculty member who can speak to your work</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+      <div class="container">
+        <div class="apply-box">
+          <h2>Send your application to Dr. Chris Reich</h2>
+          <p>Use the subject line <strong>"Reich Lab Application – Your Name"</strong>.</p>
+          <a class="email-big" data-lab-mailto="Reich Lab Application" href="mailto:creich@ramapo.edu" data-lab="contactEmail">creich@ramapo.edu</a><br>
+          <a class="btn" style="background:#f3d9a4;border-color:#f3d9a4;color:#5a1520" data-lab-mailto="Reich Lab Application" href="mailto:creich@ramapo.edu">✉ Email your application</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      const el = document.getElementById("status");
+      const open = LAB.acceptingStudents;
+      el.classList.add(open ? "open" : "closed");
+      el.innerHTML = `
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <h2>${open ? "We are accepting new students" : "We are not accepting new students right now"}${LAB.recruitingTerm && open ? ` for ${escapeHTML(LAB.recruitingTerm)}` : ""}</h2>
+          <p>${open
+            ? escapeHTML(LAB.applicationDeadline || "")
+            : "Check back next semester. You're still welcome to email Dr. Reich to be considered when spots open up."}</p>
+        </div>`;
+    })();
+  </script>
+</body>
+</html>

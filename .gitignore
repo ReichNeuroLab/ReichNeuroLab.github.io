@@ -1,0 +1,13 @@
+# Local tooling (not part of the website)
+.claude/
+
+# Photos kept locally but not used on the site (don't publish)
+images/lab-portrait-daniel.jpg
+images/lab-tissue-sectioning.jpg
+images/posters/sfn-2025-mercado.jpg
+images/posters/sfn-2025-mercado-thumb.jpg
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
