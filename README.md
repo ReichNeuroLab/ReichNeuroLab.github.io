@@ -3,6 +3,8 @@
 Website for the Reich Lab (Behavioral Neuroscience Lab), Ramapo College of New Jersey.
 It is a plain static site (HTML, CSS, JavaScript) with no build step, hosted on GitHub Pages.
 
+**Live site:** https://reichneurolab.github.io
+
 ## Updating the live site
 1. Edit the files below.
 2. Commit and push to the `main` branch.
