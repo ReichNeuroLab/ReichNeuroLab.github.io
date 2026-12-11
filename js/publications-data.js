@@ -112,6 +112,24 @@ window.PUBLICATIONS = [
     students: true, tags: ["renewal", "fear relapse", "contextual fear conditioning", "ACEA", "CB1", "sex differences", "behavior", "SfN"]
   },
   {
+    type: "poster", year: 2026, month: 11, relevance: 3,
+    title: "Testing different concentrations of WIN-55,212-2 on locomotion for a conditioned place preference assay in planarian flatworms",
+    authors: "Flores V.S., Reich C.G.",
+    venue: "Neuroscience 2026 (Society for Neuroscience) · PSTR 077",
+    link: "images/posters/sfn-2026-planaria-win55-flores.pdf",
+    image: "images/posters/sfn-2026-planaria-win55-flores.jpg",
+    students: false, tags: ["planaria", "flatworm", "WIN-55,212-2", "CB1", "endocannabinoids", "locomotion", "conditioned place preference", "reward learning", "SfN"]
+  },
+  {
+    type: "poster", year: 2026, month: 4, relevance: 3,   // [CONFIRM year + venue]
+    title: "Sucrose-induced conditioned place preference shifts in Dugesia dorotocephala",
+    authors: "Flores V.S., Reich C.G.",
+    venue: "Ramapo College · McNair Scholars Program",
+    link: "images/posters/planaria-sucrose-cpp-flores.pdf",
+    image: "images/posters/planaria-sucrose-cpp-flores.jpg",
+    students: true, tags: ["planaria", "planarian", "flatworm", "sucrose", "endocannabinoids", "conditioned place preference", "reward learning", "McNair"]
+  },
+  {
     type: "poster", year: 2026, month: 4, relevance: 5,   // [CONFIRM year + venue]
     title: "Modeling contextual fear extinction in adolescent rats",
     authors: "Miyashiro F., Maroun C., Flores V., Carrillo F., Adawi A., Weeks I., Shahi S., Mercado D., Reich C.G.",

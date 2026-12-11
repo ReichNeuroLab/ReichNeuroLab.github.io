@@ -64,7 +64,7 @@ window.PEOPLE = [
     group: "staff",
     name: "Victor Flores",
     role: "Research Assistant",
-    meta: "B.S. Neuroscience, Ramapo College",
+    meta: "B.A. Psychology, Ramapo College",
     photo: "",
     projects: [
       "The planarian endocannabinoid system and reward learning",
